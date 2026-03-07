@@ -385,93 +385,58 @@
             margin-bottom: 2rem;
         }
 
-        .product-card {
-            background: var(--light);
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            transition: var(--transition);
-            transform: translateY(0);
-            opacity: 0;
-            animation: fadeInUp 0.6s ease forwards;
-        }
-
-        .product-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 40px var(--shadow-gold);
-        }
-
-        .product-image {
-            width: 100%;
-            height: 250px;
-            background: linear-gradient(135deg, var(--accent) 0%, var(--secondary) 100%);
+        /* ============================================
+           NUEVO CARRUSEL DE GIFs
+           ============================================ */
+        .gif-container {
             display: flex;
-            align-items: center;
             justify-content: center;
-            font-size: 1rem;
-            color: var(--dark);
+            margin: 2rem 0;
+        }
+
+        .gif-display {
             position: relative;
-            overflow: hidden;
-        }
-
-        .product-image::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.3), transparent);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .product-card:hover .product-image::before {
-            opacity: 1;
-        }
-
-        .product-info {
-            padding: 1.5rem;
-        }
-
-        .product-name {
-            font-size: 1.2rem;
-            color: var(--dark);
-            margin-bottom: 0.5rem;
-            font-weight: 700;
-        }
-
-        .product-price {
-            font-size: 1.3rem;
-            color: var(--primary);
-            font-weight: 700;
-            margin-bottom: 1rem;
-        }
-
-        .product-btn {
             width: 100%;
-            padding: 0.7rem;
+            max-width: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .sliding-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px var(--shadow-gold);
+            transition: all 0.6s ease-in-out;
+            opacity: 1;
+            object-fit: contain;
+        }
+
+        .sliding-image.fade-out {
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+
+        .sliding-image.fade-in {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .gif-indicator {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 3px;
             background: var(--primary);
-            color: var(--light);
-            border: none;
-            border-radius: 4px;
-            font-weight: 700;
-            cursor: pointer;
-            transform: translateY(0);
-            box-shadow: 0 4px 0 #B8941F;
-            transition: all 0.1s;
-            text-transform: uppercase;
-            font-size: 0.85rem;
+            transition: width 0.6s ease-in-out;
         }
 
-        .product-btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 0 #B8941F;
-        }
-
-        .product-btn:active {
-            transform: translateY(4px);
-            box-shadow: 0 0 0 #B8941F;
+        .catalog-grid {
+            display: none;
         }
 
         .carousel-controls {
@@ -1171,7 +1136,7 @@
         </div>
         <div class="hero-content">
             <h1>Piezas con significado</h1>
-            <p>Joyería de acero que cuenta tu historia</p>
+            <p>Joyería en acero, plata y laminado en oro que cuenta tu historia</p>
             <button class="btn-3d hero-btn" onclick="scrollToSection('contact')">Agenda tu cita</button>
         </div>
     </section>
@@ -1186,7 +1151,7 @@
             </div>
             <div class="about-content">
                 <div class="about-text">
-                    <p>Desde el brillo de todos los días hasta el brillo único en la vida, diseñamos para tu historia joyería fina, elaborando cada pieza con cuidado, intención y un toque de belleza atemporal.</p>
+                    <p>Desde el brillo de todos los días hasta el brillo único en la vida, diseñamos para tu historia joyería fina en tres líneas exclusivas: acero inoxidable, plata 925 y laminado en oro de alta calidad, elaborando cada pieza con cuidado, intención y un toque de belleza atemporal.</p>
                     <p>En Karamia creemos que la joyería es más que un accesorio: es una extensión de tu personalidad, un reflejo de tus momentos especiales y una inversión en tu estilo único.</p>
                     <p>Cada pieza de acero inoxidable que creamos está pensada para acompañarte en tus mejores momentos, manteniendo su brillo y elegancia a través del tiempo.</p>
                 </div>
@@ -1216,17 +1181,21 @@
             </div>
 
             <!-- Grid de productos -->
-            <div class="catalog-grid" id="catalogGrid">
-                <!-- Los productos se generarán con JavaScript -->
+            <!-- Nuevo carrusel de GIFs con efecto slide -->
+            <div class="gif-container">
+                <div class="gif-display">
+                    <img id="category-gif" src="" alt="Producto Karamia" class="sliding-image" loading="eager">
+                    <div class="gif-indicator"></div>
+                </div>
             </div>
 
             <!-- Controles del carrusel -->
             <div class="carousel-controls">
-                <button class="carousel-arrow" id="prevBtn" onclick="previousProduct()">
+                <button class="carousel-arrow" id="prevBtn" onclick="previousCategory()">
                     <i class="fas fa-chevron-left"></i>
                 </button>
                 <div class="carousel-dots" id="dotsContainer"></div>
-                <button class="carousel-arrow" id="nextBtn" onclick="nextProduct()">
+                <button class="carousel-arrow" id="nextBtn" onclick="nextCategory()">
                     <i class="fas fa-chevron-right"></i>
                 </button>
             </div>
@@ -1281,6 +1250,12 @@
         <div class="container">
             <h2>Nuestra Promesa</h2>
             <p>Permite que Karamia sea parte de tu esencia y tu historia. Cada pieza es un compromiso con tu belleza, tu estilo y tu autenticidad.</p>
+            <div style="margin-top: 2rem; text-align: center; font-size: 1rem; line-height: 1.8;">
+                <p style="margin-bottom: 1.5rem;"><strong>Nuestras colecciones incluyen:</strong></p>
+                <p>✨ <strong>Acero Inoxidable:</strong> Resistente, hipoalergénico y duradero</p>
+                <p>✨ <strong>Plata 925:</strong> Elegancia atemporal con la mejor ley de plata</p>
+                <p>✨ <strong>Laminado en Oro:</strong> El brillo del oro con la durabilidad que necesitas</p>
+            </div>
             <button class="btn-3d btn-secondary">Conoce más</button>
         </div>
     </section>
@@ -1553,76 +1528,90 @@
         let currentIndex = 0;
 
         // ============================================
-        // FUNCIONES DEL CARRUSEL
+        // FUNCIONES DEL NUEVO CARRUSEL DE GIFs
         // ============================================
-        function renderCatalog() {
-            const grid = document.getElementById('catalogGrid');
-            const categoryProducts = products[currentCategory];
-            
-            grid.innerHTML = '';
-            categoryProducts.forEach((product, index) => {
-                const card = document.createElement('div');
-                card.className = 'product-card';
-                card.style.animationDelay = `${index * 0.1}s`;
-                card.innerHTML = `
-                    <div class="product-image">
-                        📸 Foto producto
-                    </div>
-                    <div class="product-info">
-                        <div class="product-name">${product.name}</div>
-                        <div class="product-price">${product.price}</div>
-                        <button class="product-btn" onclick="handleProductInterest('${product.name}')">
-                            Me interesa
-                        </button>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
+        const gifCategories = {
+            anillos: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400"><defs><style>.ring{fill:none;stroke:%23D4AF37;stroke-width:3;}</style></defs><circle cx="100" cy="150" r="40" class="ring"/><circle cx="200" cy="150" r="45" class="ring"/><circle cx="300" cy="150" r="35" class="ring"/><circle cx="400" cy="150" r="50" class="ring"/><text x="250" y="350" font-size="20" text-anchor="middle" fill="%238B7355">ANILLOS KARAMIA</text></svg>',
+            pulseras: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400"><defs><style>.bangle{fill:none;stroke:%23D4AF37;stroke-width:3;}</style></defs><ellipse cx="100" cy="150" rx="35" ry="50" class="bangle"/><ellipse cx="200" cy="150" rx="40" ry="55" class="bangle"/><ellipse cx="300" cy="150" rx="38" ry="52" class="bangle"/><ellipse cx="400" cy="150" rx="42" ry="58" class="bangle"/><text x="250" y="350" font-size="20" text-anchor="middle" fill="%238B7355">PULSERAS KARAMIA</text></svg>',
+            collares: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400"><defs><style>.necklace{fill:none;stroke:%23D4AF37;stroke-width:3;}</style></defs><path d="M 50 100 Q 250 200 450 100" class="necklace"/><path d="M 80 120 Q 250 240 420 120" class="necklace"/><path d="M 110 140 Q 250 280 390 140" class="necklace"/><circle cx="250" cy="280" r="20" fill="%23D4AF37"/><text x="250" y="350" font-size="20" text-anchor="middle" fill="%238B7355">COLLARES KARAMIA</text></svg>',
+            dijes: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400"><defs><style>.charm{fill:%23D4AF37;}</style></defs><circle cx="100" cy="150" r="25" class="charm"/><rect x="180" y="125" width="40" height="50" class="charm"/><polygon points="300,100 330,180 270,180" class="charm"/><path d="M 400 120 Q 420 150 400 180" class="charm" fill="none" stroke="%23D4AF37" stroke-width="3"/><text x="250" y="350" font-size="20" text-anchor="middle" fill="%238B7355">DIJES KARAMIA</text></svg>',
+            aretes: 'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 400"><defs><style>.earring{fill:%23D4AF37;}</style></defs><circle cx="150" cy="150" r="30" class="earring"/><circle cx="350" cy="150" r="30" class="earring"/><line x1="150" y1="180" x2="150" y2="220" stroke="%23D4AF37" stroke-width="2"/><line x1="350" y1="180" x2="350" y2="220" stroke="%23D4AF37" stroke-width="2"/><circle cx="150" cy="240" r="15" class="earring"/><circle cx="350" cy="240" r="15" class="earring"/><text x="250" y="350" font-size="20" text-anchor="middle" fill="%238B7355">ARETES KARAMIA</text></svg>'
+        };
 
-            renderDots();
+        const categoryOrder = ['anillos', 'pulseras', 'collares', 'dijes', 'aretes'];
+        let currentCategoryIndex = 0;
+
+        function initGifCarousel() {
+            renderCategoryDots();
+            loadGif('anillos');
         }
 
-        function renderDots() {
+        function loadGif(category) {
+            const gifImg = document.getElementById('category-gif');
+            const gifDisplay = document.querySelector('.gif-display');
+            
+            gifImg.classList.add('fade-out');
+            
+            setTimeout(() => {
+                gifImg.src = gifCategories[category];
+                gifImg.classList.remove('fade-out');
+                gifImg.classList.add('fade-in');
+                
+                // Actualizar indicador visual
+                updateIndicator(category);
+            }, 300);
+        }
+
+        function updateIndicator(category) {
+            const tabBtn = document.querySelector(`[data-category="${category}"]`);
+            if (tabBtn) {
+                const indicator = document.querySelector('.gif-indicator');
+                const tabRect = tabBtn.getBoundingClientRect();
+                const containerRect = document.querySelector('.catalog-tabs').getBoundingClientRect();
+                const relativeLeft = tabRect.left - containerRect.left;
+                const tabWidth = tabRect.width;
+                
+                indicator.style.left = `calc(50% + ${relativeLeft - containerRect.width / 2 + tabWidth / 2}px)`;
+                indicator.style.width = `${tabWidth}px`;
+            }
+        }
+
+        function renderCategoryDots() {
             const dotsContainer = document.getElementById('dotsContainer');
-            const categoryProducts = products[currentCategory];
             dotsContainer.innerHTML = '';
             
-            categoryProducts.forEach((_, index) => {
+            categoryOrder.forEach((category, index) => {
                 const dot = document.createElement('div');
                 dot.className = `dot ${index === 0 ? 'active' : ''}`;
-                dot.onclick = () => scrollToProduct(index);
+                dot.onclick = () => changeCategory(index);
                 dotsContainer.appendChild(dot);
             });
         }
 
-        function nextProduct() {
-            const categoryProducts = products[currentCategory];
-            currentIndex = (currentIndex + 1) % categoryProducts.length;
-            updateCarousel();
-        }
-
-        function previousProduct() {
-            const categoryProducts = products[currentCategory];
-            currentIndex = (currentIndex - 1 + categoryProducts.length) % categoryProducts.length;
-            updateCarousel();
-        }
-
-        function scrollToProduct(index) {
-            currentIndex = index;
-            updateCarousel();
-        }
-
-        function updateCarousel() {
-            const cards = document.querySelectorAll('.product-card');
-            const dots = document.querySelectorAll('.dot');
+        function changeCategory(index) {
+            currentCategoryIndex = index;
+            const category = categoryOrder[index];
+            loadGif(category);
             
-            cards.forEach((card, index) => {
-                card.style.display = index === currentIndex ? 'block' : 'none';
+            // Actualizar botones activos
+            document.querySelectorAll('.tab-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', btn.dataset.category === category);
             });
+            
+            // Actualizar dots
+            document.querySelectorAll('.dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
 
-            dots.forEach((dot, index) => {
-                dot.classList.toggle('active', index === currentIndex);
-            });
+        function nextCategory() {
+            currentCategoryIndex = (currentCategoryIndex + 1) % categoryOrder.length;
+            changeCategory(currentCategoryIndex);
+        }
+
+        function previousCategory() {
+            currentCategoryIndex = (currentCategoryIndex - 1 + categoryOrder.length) % categoryOrder.length;
+            changeCategory(currentCategoryIndex);
         }
 
         function handleProductInterest(productName) {
@@ -1633,14 +1622,13 @@
         // ============================================
         // TABS DE CATEGORÍAS
         // ============================================
-        document.querySelectorAll('.tab-btn').forEach(btn => {
+        document.querySelectorAll('.tab-btn').forEach((btn, index) => {
             btn.addEventListener('click', function() {
                 document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
                 this.classList.add('active');
-                currentCategory = this.dataset.category;
-                currentIndex = 0;
-                renderCatalog();
-                updateCarousel();
+                const category = this.dataset.category;
+                const categoryIndex = categoryOrder.indexOf(category);
+                changeCategory(categoryIndex);
             });
         });
 
@@ -1705,7 +1693,7 @@
         // ============================================
         const chatMessages = [
             '¡Hola! Soy tu asistente Karamia ✨',
-            'Te ayudo a conocer nuestra exclusiva joyería de acero inoxidable: diseños modernos, minimalistas y de alta calidad que no pierden su brillo.',
+                'Te ayudo a conocer nuestra exclusiva joyería en acero inoxidable, plata 925 y laminado en oro: diseños modernos, minimalistas y de alta calidad que no pierden su brillo.',
             '¿Sabías que llevamos la joyería hasta tu hogar? Agenda una cita y te mostramos todo nuestro catálogo en la comodidad de tu casa.',
             '¿Te gustaría ver nuestras piezas más recientes o agendar una cita?'
         ];
@@ -1848,14 +1836,43 @@
         // INICIALIZACIÓN
         // ============================================
         document.addEventListener('DOMContentLoaded', () => {
-            renderCatalog();
-            updateCarousel();
+            initGifCarousel();
         });
 
         // Validación de fecha mínima en date picker
         const dateInput = document.getElementById('preferredDate');
         const today = new Date().toISOString().split('T')[0];
         dateInput.min = today;
+
+        // Keyboard navigation para el carrusel
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') previousCategory();
+            if (e.key === 'ArrowRight') nextCategory();
+        });
+
+        // Touch/Swipe support para mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        const gifDisplay = document.querySelector('.gif-display');
+        if (gifDisplay) {
+            gifDisplay.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, false);
+
+            gifDisplay.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, false);
+        }
+
+        function handleSwipe() {
+            if (touchStartX - touchEndX > 50) {
+                nextCategory();
+            } else if (touchEndX - touchStartX > 50) {
+                previousCategory();
+            }
+        }
     </script>
 </body>
 </html>
